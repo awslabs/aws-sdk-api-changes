@@ -100,6 +100,7 @@ def build_page(
     if template and output:
         log.info("rendering template %s to %s", template, output)
         template_env = jinja2.Environment(
+            autoescape=True,
             loader=jinja2.FileSystemLoader(os.path.dirname(str(template)))
         )
         template = template_env.get_template(os.path.basename(str(template)))

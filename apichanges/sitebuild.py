@@ -191,6 +191,7 @@ class Site:
 
         self.commits = []
         self.env = jinja2.Environment(
+            autoescape=True,
             lstrip_blocks=True,
             trim_blocks=True,
             loader=jinja2.FileSystemLoader(str(template_dir)),
